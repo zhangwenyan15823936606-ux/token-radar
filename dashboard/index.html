@@ -1,14 +1,107 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Launch Radar — protocols with no token yet, ranked</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="mast">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="lede">Protocols that record no token, ranked by what a token would be worth if their record stayed as it is — and how to farm each one before it issues one.</p>
+    <p class="meta" id="meta">Loading the snapshot…</p>
+  </div>
+  <div class="model-note">
+    <strong>How a value is made</strong>
+    <span>TVL × 0.30 × growth × maturity × breadth</span>
+    <span>Growth: 7-day TVL change, clamped −50…+100%, weighted 0.6.</span>
+    <span>Maturity: longer running with no token counts more, capped at 5 years.</span>
+    <span>Breadth: +2% per extra chain, at most five extra.</span>
+  </div>
+</header>
+
+<section class="strip" id="topstrip" aria-label="Top ten by implied value"></section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search a name or slug…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+  <label class="check"><input type="checkbox" id="watch"> Watchlist only</label>
+  <select id="mode" aria-label="View">
+    <option value="radar">Pre-token radar</option>
+    <option value="live">Already trading</option>
+  </select>
+</section>
+
+<section class="sandbox">
+  <strong>Model sandbox</strong>
+  <label>Base multiple
+    <input type="range" id="baseRange" min="0.10" max="0.50" step="0.01" value="0.30">
+    <span id="baseVal">0.30×</span>
+  </label>
+  <label>Growth weight
+    <input type="range" id="growthRange" min="0" max="1" step="0.05" value="0.6">
+    <span id="growthVal">0.60</span>
+  </label>
+  <button id="resetModel" type="button">Reset model</button>
+  <span class="sandbox-note">Move a slider and the whole board re-ranks live.</span>
+</section>
+
+<main id="board">
+  <div class="shell">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="rank">Rank</th>
+            <th data-sort="name">Protocol</th>
+            <th data-sort="category">Category</th>
+            <th data-sort="chains">Chains</th>
+            <th data-sort="tvl">TVL</th>
+            <th data-sort="change">7d</th>
+            <th data-sort="age">Age</th>
+            <th data-sort="value">Implied value</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
+</main>
+
+<section id="live" hidden>
+  <div class="shell">
+    <h2>Already trading — shown, never ranked</h2>
+    <p class="count">These protocols have a token that already trades. Their market cap is what the market already says; a radar ranks what has not launched yet.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Protocol</th>
+            <th>Category</th>
+            <th>Symbol</th>
+            <th>Market cap</th>
+            <th>TVL</th>
+          </tr>
+        </thead>
+        <tbody id="liveRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<dialog class="detail" id="detail">
+  <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+  <div id="detailBody"></div>
+</dialog>
+
+<footer>
+  <p>Values are the board’s own claim, computed from the snapshot’s figures — not a prediction that a token will be issued, or when. Data: DefiLlama protocols snapshot.</p>
+</footer>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
